@@ -1,10 +1,9 @@
+from symtable import Class
 from pydantic import BaseModel
 from typing import List
 
 
 class ATSResult(BaseModel):
-    ats_score: int
-
     score_breakdown: dict
 
     matching_skills: List[str]
@@ -23,3 +22,7 @@ class ATSResult(BaseModel):
 
 class JDSkills(BaseModel):
     skills: List[str]
+
+class Skill_analysis(BaseModel):
+    matching_skills: List[str]
+    missing_skills: List[str]

@@ -4,7 +4,7 @@ from langchain_core.prompts import PromptTemplate
 # from langchain_community.chat_models import ChatOllama
 from langchain_ollama import ChatOllama
 import streamlit as st
-from pipeline.output_schema import ATSResult
+from pipeline.output_schema import ATSResult,Skill_analysis
 
 class Model_building:
     def __init__(self):
@@ -66,48 +66,34 @@ class Model_building:
         ats_prompt = PromptTemplate(
         input_variables=["resume", "job_description","jd_skills"],
         template='''
-        You are an ATS resume analyzer.
+       ================ OUTPUT ================
 
-Compare the Job Description skills against the candidate's resume.
+Return ONLY the following two fields:
 
-================ RESUME ================
+- matching_skills
+- missing_skills
 
-{resume}
+For every skill in the REQUIRED JOB SKILLS list:
 
-================ JOB DESCRIPTION SKILLS ================
+If the skill is explicitly present in the resume:
+add it to matching_skills.
 
-{jd_skills}
+If the skill is not explicitly present in the resume:
+add it to missing_skills.
 
-================ RULE ================
+Do not create any other categories.
 
-For EVERY skill in the Job Description Skills list:
+Do not calculate an ATS score.
 
-- If the skill is explicitly present in the resume, classify it as MATCHING.
-- If the skill is not explicitly present in the resume, classify it as MISSING.
+Do not provide strengths.
 
-Rules:
+Do not provide weaknesses.
 
-1. Evaluate every skill in the list.
-2. Do not create new skills.
-3. Do not remove skills.
-4. Do not rename skills.
-5. Do not infer one technology from another.
-6. A skill must appear in exactly one category.
-7. Use only information explicitly present in the resume.
+Do not provide suggestions.
 
-Examples:
+Do not provide interview questions.
 
-Python → present in resume → MATCHING
-
-Azure DevOps → present in resume → MATCHING
-
-Azure ML → Azure Machine Learning is present in resume → MATCHING
-
-RAG → not present in resume → MISSING
-
-Azure AI Foundry → not present in resume → MISSING
-
-Return ONLY JSON:
+Return the result in this structure:
 
 {{
     "matching_skills": [],
@@ -128,7 +114,7 @@ Return ONLY JSON:
             )
         jd_skills="\n".join(f"- {skill}" for skill in jd_skills)
         final_prompt = self.prompt(job_description,chunked_jd, jd_skills)
-        structured_llm = llm.with_structured_output(ATSResult)
+        structured_llm = llm.with_structured_output(Skill_analysis)
         response = structured_llm.invoke(final_prompt)
         # response = llm.invoke(final_prompt)
         print('content response',response)
