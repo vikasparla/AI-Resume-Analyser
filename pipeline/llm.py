@@ -116,9 +116,9 @@ Return ONLY JSON:
 '''
 )
         final_prompt = ats_prompt.format(resume = resume,job_description = job_description,jd_skills = jd_skills)
-        print('#############################prompt start####################')
-        print(final_prompt)
-        print('#############################prompt end####################')
+        # print('#############################prompt start####################')
+        # print(final_prompt)
+        # print('#############################prompt end####################')
         return final_prompt
 
     def chat (self,job_description, chunked_jd, jd_skills):
@@ -128,9 +128,9 @@ Return ONLY JSON:
             )
         jd_skills="\n".join(f"- {skill}" for skill in jd_skills)
         final_prompt = self.prompt(job_description,chunked_jd, jd_skills)
-        # structured_llm = llm.with_structured_output(ATSResult)
-        # response = structured_llm.invoke(final_prompt)
-        response = llm.invoke(final_prompt)
+        structured_llm = llm.with_structured_output(ATSResult)
+        response = structured_llm.invoke(final_prompt)
+        # response = llm.invoke(final_prompt)
         print('content response',response)
         print(type(response))
         return response

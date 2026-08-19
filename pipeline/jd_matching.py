@@ -17,7 +17,7 @@ class Jd_match:
         ai.get_retriever(vector_db)
         jd_skills = Skill_extraction().extract_Jd_skills(job_description)
         response = ai.chat(job_description,chunked_jd,jd_skills)
-        st.write("matching_skills",response.required_skills)
-        # ai.strem_output(response)
+        # st.write("matching_skills",response.required_skills)
+        ai.strem_output(response)
         return None
         

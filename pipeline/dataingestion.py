@@ -1,3 +1,4 @@
+import streamlit as st
 from langchain_community.document_loaders import PyPDFLoader,Docx2txtLoader,TextLoader
 
 class ingestion:
@@ -15,6 +16,17 @@ class ingestion:
         doc = docx.load()
         return doc
 
+    def type_of_doc(self, type_of_doc):
+        if type_of_doc == 'pdf':
+            uploaded_file = st.file_uploader("upload_resume",type = ["pdf"])
+            return uploaded_file
+        elif type_of_doc == 'docx':
+            uploaded_file = st.file_uploader("upload_resume",type = ["docx"])
+            return uploaded_file
+        else: 
+            print("Please upload a valid file type (PDF or DOCX).")
+            return None
+        
     def run_pipeline(self, file_name, file_type):
         if file_type == 'pdf':
             file = self.pdf_loader(f'uploads/{file_name}')
